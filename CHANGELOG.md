@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file. This projec
 - Docs: `proxy` also accepts `auto` (tries datacenter, then residential, then stealth in one request; not with `custom_proxy`). `Client::PROXY_TYPES` now includes `auto`.
 - Docs: the `/data` example shows the live output (`type` `"book"`, `currency` `"£"`), and the `/data` error notes cover the retryable 500 `timeout` and `ai_unavailable` (not charged).
 - Docs: the install snippet pins `~> 4.3`, since the README documents 4.3 features.
+- Docs: example.com no longer has an `<h1>`, so the README and `bin/smoke.rb` select `title` (and `title`, `p`); the `#selected_multiple` doc describes the Array-of-Arrays shape (the spec documents one Array per selector, the API currently returns one Array with every match); the `#account` example shows `remaining_total_credits` (`remaining_api_calls` is deprecated); `search_information.total_results` is no longer returned.
 - `bin/smoke.rb`: the `/data` any-site check also accepts a 500 `ai_unavailable`.
 - CHANGELOG: the 4.0.0 heading carries its release date.
 

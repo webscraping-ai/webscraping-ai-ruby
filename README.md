@@ -42,10 +42,10 @@ html = client.html("https://example.com", js: true)
 text = client.text("https://example.com")
 
 # CSS-selected fragment
-title = client.selected("https://example.com", selector: "h1")
+title = client.selected("https://example.com", selector: "title")
 
 # Multiple selectors at once
-fragments = client.selected_multiple("https://example.com", selectors: ["h1", ".price"])
+fragments = client.selected_multiple("https://example.com", selectors: ["title", "p"])
 
 # Ask the LLM a question about the page
 answer = client.question("https://example.com", question: "What is the main product?")
@@ -76,7 +76,9 @@ page["data"]["title"]
 
 # Check your account quota
 info = client.account
-# => { "remaining_api_calls" => 200_000, "resets_at" => 1_617_073_667, "remaining_concurrency" => 100 }
+# => { "remaining_total_credits" => 200_000, "remaining_monthly_credits" => 200_000, "remaining_payg_credits" => 0,
+#      "resets_at" => 1_617_073_667, "remaining_concurrency" => 100, ... }
+# ("remaining_api_calls" is still returned as a deprecated alias of "remaining_monthly_credits")
 ```
 
 ## Configuration
@@ -178,7 +180,7 @@ results["pagination"]["pages_returned"] # => 2
 Response keys: `search_parameters` (`engine`, `q`, `gl`, `hl`, `page`; `location_used`, `lat` and `lon`, usually
 present, which are the `gl` country's capital when no location is given; `location_requested` and `radius` when given;
 `pages` only above 1), `search_information`
-(`query_displayed`, `organic_results_state`, optional `showing_results_for` and `total_results`),
+(`query_displayed`, `organic_results_state`, optional `showing_results_for`),
 `organic_results` (`position` — 1-based within the page, or through the combined list with `pages` above 1 —
 `title`, `link`, `domain`, `displayed_link`, optional `snippet` and `date`, and `page` with `pages` above 1),
 optional `related_searches` (`query`), and `pagination` (`current`, optional `next`, and `pages_returned` with
