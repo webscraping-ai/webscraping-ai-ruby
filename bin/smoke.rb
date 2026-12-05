@@ -46,9 +46,9 @@ cases = {
   "account" => -> { client.account },
   "html" => -> { non_empty_string.call(client.html(target, **page_opts), "html") },
   "text" => -> { non_empty_string.call(client.text(target, **page_opts), "text") },
-  "selected" => -> { non_empty_string.call(client.selected(target, selector: "h1", **page_opts), "selected") },
+  "selected" => -> { non_empty_string.call(client.selected(target, selector: "title", **page_opts), "selected") },
   "selected_multiple" => lambda do
-    result = client.selected_multiple(target, selectors: %w[h1 p], **page_opts)
+    result = client.selected_multiple(target, selectors: %w[title p], **page_opts)
     check.call(result.is_a?(Array) && result.any? { |inner| inner.is_a?(Array) && !inner.empty? },
                "selected_multiple returned no matches: #{JSON.generate(result)}")
     result
