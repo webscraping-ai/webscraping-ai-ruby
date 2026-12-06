@@ -278,7 +278,7 @@ RSpec.describe WebScrapingAI::Client do
                    headers: { "content-type" => "application/json" })
 
       expect { client.serp(q: "coffee") }.to raise_error(WebScrapingAI::GatewayTimeoutError) do |error|
-        expect(error.message).to eq("HTTP 504")
+        expect(error.message).to eq("upstream timeout")
         expect(error.response_body).to eq('{"error":"upstream timeout"}')
       end
     end
@@ -597,6 +597,17 @@ RSpec.describe WebScrapingAI::Client do
       expect { client.html(target_url) }.to raise_error(WebScrapingAI::ServerError) do |error|
         expect(error.status_code).to eq(503)
         expect(error.status_message).to eq("Service Unavailable")
+      end
+    end
+
+    it "uses the {error} text of /ai/* error bodies as the message" do
+      stub_request(:get, %r{#{base_url}/ai/question})
+        .to_return(status: 400, body: '{"error":"Invalid question"}',
+                   headers: { "content-type" => "application/json" })
+
+      expect { client.question(target_url, question: "") }.to raise_error(WebScrapingAI::BadRequestError) do |error|
+        expect(error.status).to eq(400)
+        expect(error.message).to eq("Invalid question")
       end
     end
 

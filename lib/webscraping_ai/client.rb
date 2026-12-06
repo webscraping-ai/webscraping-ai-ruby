@@ -51,7 +51,7 @@ module WebScrapingAI
       get("/html", url: url, **opts.slice(*PAGE_FETCH_OPTIONS, :return_script_result, :format))
     end
 
-    # GET /text — returns the visible text content of the page.
+    # GET /text — returns the page as Markdown (boilerplate stripped, headings/lists/links kept).
     # Returns a String when text_format is "plain"/"xml" (default), or a Hash when text_format: "json".
     def text(url, **opts)
       get("/text", url: url, **opts.slice(*PAGE_FETCH_OPTIONS, :text_format, :return_links))
@@ -257,7 +257,7 @@ module WebScrapingAI
       error_class = STATUS_TO_ERROR.fetch(response.status, ApiError)
       data = safe_parse_json(response.body) || {}
       raise error_class.new(
-        message: data["message"] || "HTTP #{response.status}",
+        message: data["message"] || data["error"] || "HTTP #{response.status}",
         status: response.status,
         status_code: data["status_code"],
         status_message: data["status_message"],

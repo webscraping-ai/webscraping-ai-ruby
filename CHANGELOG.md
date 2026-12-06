@@ -13,6 +13,8 @@ All notable changes to this project will be documented in this file. This projec
 - Docs: example.com no longer has an `<h1>`, so the README and `bin/smoke.rb` select `title` (and `title`, `p`); the `#selected_multiple` doc describes the Array-of-Arrays shape (the spec documents one Array per selector, the API currently returns one Array with every match); the `#account` example shows `remaining_total_credits` (`remaining_api_calls` is deprecated); `search_information.total_results` is no longer returned.
 - `bin/smoke.rb`: the `/data` any-site check also accepts a 500 `ai_unavailable`.
 - CHANGELOG: the 4.0.0 heading carries its release date.
+- Error messages fall back to the body's `error` field before `HTTP <status>`, so `/ai/*` errors (e.g. 400 `{"error":"Invalid question"}`) keep their text.
+- Docs: `#text` returns the page as Markdown (boilerplate stripped), not "visible text"; `js_script` only runs on `#html` (other endpoints ignore it) and a top-level `return` is a syntax error.
 
 ## 4.3.0 — 2026-10-24
 ### Added
