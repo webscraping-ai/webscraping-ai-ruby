@@ -62,9 +62,8 @@ module WebScrapingAI
       get("/selected", url: url, selector: selector, **opts.slice(*PAGE_FETCH_OPTIONS, :format))
     end
 
-    # GET /selected-multiple — returns an Array of Arrays of HTML strings. The spec documents one inner
-    # Array per selector, in request order, but the API currently returns a single inner Array holding
-    # every match in document order (known server bug), so handle both shapes.
+    # GET /selected-multiple — returns an Array of Arrays of HTML strings: one inner Array per selector,
+    # in request order, holding the HTML of every element that selector matched.
     def selected_multiple(url, selectors:, **opts)
       get("/selected-multiple", url: url, selectors: Array(selectors), **opts.slice(*PAGE_FETCH_OPTIONS))
     end
