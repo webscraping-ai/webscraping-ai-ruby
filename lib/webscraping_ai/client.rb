@@ -63,7 +63,8 @@ module WebScrapingAI
     end
 
     # GET /selected-multiple — returns an Array of Arrays of HTML strings: one inner Array per selector,
-    # in request order, holding the HTML of every element that selector matched.
+    # in request order, holding the inner HTML of every element that selector matched (empty when
+    # nothing matches).
     def selected_multiple(url, selectors:, **opts)
       get("/selected-multiple", url: url, selectors: Array(selectors), **opts.slice(*PAGE_FETCH_OPTIONS))
     end
