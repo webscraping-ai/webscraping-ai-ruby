@@ -131,11 +131,11 @@ RSpec.describe WebScrapingAI::Client do
     # is verified separately in query_encoder_spec.rb.
     it "GETs /selected-multiple and parses the JSON array response" do
       stub_request(:get, %r{#{base_url}/selected-multiple})
-        .to_return(status: 200, body: '["<h1>hi</h1>","$9.99"]',
+        .to_return(status: 200, body: '[["hi"],["$9.99"]]',
                    headers: { "content-type" => "application/json" })
 
       result = client.selected_multiple(target_url, selectors: ["h1", ".price"])
-      expect(result).to eq(["<h1>hi</h1>", "$9.99"])
+      expect(result).to eq([["hi"], ["$9.99"]])
 
       expect(WebMock).to(have_requested(:get, %r{#{base_url}/selected-multiple})
         .with { |req| !req.uri.query.include?("selectors%5B%5D") })
@@ -143,7 +143,7 @@ RSpec.describe WebScrapingAI::Client do
 
     it "accepts a single selector as a string and wraps it in an array" do
       stub_request(:get, %r{#{base_url}/selected-multiple})
-        .to_return(status: 200, body: '["<h1>hi</h1>"]',
+        .to_return(status: 200, body: '[["hi"]]',
                    headers: { "content-type" => "application/json" })
 
       client.selected_multiple(target_url, selectors: "h1")
@@ -278,7 +278,7 @@ RSpec.describe WebScrapingAI::Client do
                    headers: { "content-type" => "application/json" })
 
       expect { client.serp(q: "coffee") }.to raise_error(WebScrapingAI::GatewayTimeoutError) do |error|
-        expect(error.message).to eq("HTTP 504")
+        expect(error.message).to eq("upstream timeout")
         expect(error.response_body).to eq('{"error":"upstream timeout"}')
       end
     end
@@ -597,6 +597,17 @@ RSpec.describe WebScrapingAI::Client do
       expect { client.html(target_url) }.to raise_error(WebScrapingAI::ServerError) do |error|
         expect(error.status_code).to eq(503)
         expect(error.status_message).to eq("Service Unavailable")
+      end
+    end
+
+    it "uses the {error} text of /ai/* error bodies as the message" do
+      stub_request(:get, %r{#{base_url}/ai/question})
+        .to_return(status: 400, body: '{"error":"Invalid question"}',
+                   headers: { "content-type" => "application/json" })
+
+      expect { client.question(target_url, question: "") }.to raise_error(WebScrapingAI::BadRequestError) do |error|
+        expect(error.status).to eq(400)
+        expect(error.message).to eq("Invalid question")
       end
     end
 

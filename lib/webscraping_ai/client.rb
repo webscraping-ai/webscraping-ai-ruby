@@ -51,7 +51,7 @@ module WebScrapingAI
       get("/html", url: url, **opts.slice(*PAGE_FETCH_OPTIONS, :return_script_result, :format))
     end
 
-    # GET /text — returns the visible text content of the page.
+    # GET /text — returns the page as Markdown (boilerplate stripped, headings/lists/links kept).
     # Returns a String when text_format is "plain"/"xml" (default), or a Hash when text_format: "json".
     def text(url, **opts)
       get("/text", url: url, **opts.slice(*PAGE_FETCH_OPTIONS, :text_format, :return_links))
@@ -62,9 +62,9 @@ module WebScrapingAI
       get("/selected", url: url, selector: selector, **opts.slice(*PAGE_FETCH_OPTIONS, :format))
     end
 
-    # GET /selected-multiple — returns an Array of Arrays of HTML strings. The spec documents one inner
-    # Array per selector, in request order, but the API currently returns a single inner Array holding
-    # every match in document order (known server bug), so handle both shapes.
+    # GET /selected-multiple — returns an Array of Arrays of HTML strings: one inner Array per selector,
+    # in request order, holding the inner HTML of every element that selector matched (empty when
+    # nothing matches).
     def selected_multiple(url, selectors:, **opts)
       get("/selected-multiple", url: url, selectors: Array(selectors), **opts.slice(*PAGE_FETCH_OPTIONS))
     end
@@ -257,7 +257,7 @@ module WebScrapingAI
       error_class = STATUS_TO_ERROR.fetch(response.status, ApiError)
       data = safe_parse_json(response.body) || {}
       raise error_class.new(
-        message: data["message"] || "HTTP #{response.status}",
+        message: data["message"] || data["error"] || "HTTP #{response.status}",
         status: response.status,
         status_code: data["status_code"],
         status_message: data["status_message"],

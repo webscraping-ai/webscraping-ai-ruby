@@ -38,7 +38,7 @@ client = WebScrapingAI::Client.new(api_key: ENV.fetch("WEBSCRAPING_AI_API_KEY"))
 # Page HTML
 html = client.html("https://example.com", js: true)
 
-# Visible text
+# Page as Markdown (boilerplate stripped)
 text = client.text("https://example.com")
 
 # CSS-selected fragment
@@ -124,7 +124,7 @@ All page-fetching endpoints accept these common options (passed as keyword argum
 | `device` | `String` | `"desktop"` | One of `desktop`, `mobile`, `tablet` |
 | `error_on_404` | `Boolean` | `false` | Raise an error if the target page returns 404 |
 | `error_on_redirect` | `Boolean` | `false` | Raise an error if the target page redirects |
-| `js_script` | `String` | — | Custom JS to execute on the page |
+| `js_script` | `String` | — | Custom JS to execute on the page. Only `#html` runs it; the other endpoints accept and ignore it. It is evaluated as a script whose value is its last expression, so a top-level `return` is a syntax error |
 
 Endpoint-specific options:
 
