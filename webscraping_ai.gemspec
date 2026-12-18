@@ -20,7 +20,7 @@ Gem::Specification.new do |spec|
   spec.metadata["source_code_uri"]   = "https://github.com/webscraping-ai/webscraping-ai-ruby"
   spec.metadata["bug_tracker_uri"]   = "https://github.com/webscraping-ai/webscraping-ai-ruby/issues"
   spec.metadata["changelog_uri"]     = "https://github.com/webscraping-ai/webscraping-ai-ruby/blob/master/CHANGELOG.md"
-  spec.metadata["documentation_uri"] = "https://webscraping.ai/docs/api"
+  spec.metadata["documentation_uri"] = "https://webscraping.ai/docs"
   spec.metadata["rubygems_mfa_required"] = "true"
 
   spec.files = Dir[
