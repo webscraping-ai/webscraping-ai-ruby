@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file. This projec
 - CHANGELOG: the 4.0.0 heading carries its release date.
 - Error messages fall back to the body's `error` field before `HTTP <status>`, so `/ai/*` errors (e.g. 400 `{"error":"Invalid question"}`) keep their text.
 - Docs: `#text` returns the page as Markdown (boilerplate stripped), not "visible text"; `js_script` only runs on `#html` (other endpoints ignore it) and a top-level `return` is a syntax error.
+- Docs: `#serp`'s `page:` is 1–3, not up to 100. Google requires sign-in beyond page 3, so the server rejects a higher `page` with a 400 (not billed). `pages:` is 1–3: a run that would go past page 3 stops there, is billed for the pages returned and has `pagination["pages_capped"]` set to `true`; `pagination["next"]` is absent after page 3. No client-side range checks.
 
 ## 4.3.0 — 2026-10-24
 ### Added

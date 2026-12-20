@@ -252,13 +252,13 @@ RSpec.describe WebScrapingAI::Client do
       end
     end
 
-    it "accepts page 1 and large pages (the server enforces the 100 limit)" do
+    it "accepts page 1 and pages above 3 (the server enforces the limit of 3)" do
       stub_request(:get, %r{#{base_url}/serp})
         .to_return(status: 200, body: serp_body.to_json, headers: { "content-type" => "application/json" })
 
       client.serp(q: "coffee", page: 1)
-      client.serp(q: "coffee", page: 150)
-      expect(WebMock).to have_requested(:get, "#{base_url}/serp").with(query: hash_including(page: "150"))
+      client.serp(q: "coffee", page: 4)
+      expect(WebMock).to have_requested(:get, "#{base_url}/serp").with(query: hash_including(page: "4"))
     end
 
     it "maps error statuses to typed errors" do

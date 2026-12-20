@@ -145,7 +145,9 @@ It returns the parsed search results as a `Hash`. Billed per results page return
 Every search runs from one fixed location: `location`, `lat` + `lon`, or `uule`, otherwise the capital of
 the `gl` country (for the few countries outside the location list, Google places the search by the exit IP),
 so repeats and later pages are consistent. `gl` defaults to the location's country.
-`pages` (1–5) fetches consecutive pages, starting at `page`, as one de-duplicated list, billed per page returned.
+`pages` (1–3) fetches consecutive pages, starting at `page`, as one de-duplicated list, billed per page returned.
+A run that would go past page 3, where Google requires sign-in, stops at page 3 and is billed for the pages returned
+(`pagination["pages_capped"]` is then `true`).
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -153,8 +155,8 @@ so repeats and later pages are consistent. `gl` defaults to the location's count
 | `engine` | `String` | `"google"` | Search engine; currently only `google` |
 | `gl` | `String` | `"us"` | Two-letter country code for the search. Defaults to the country of `location`, `lat`/`lon` or `uule`, otherwise `us` |
 | `hl` | `String` | `"en"` | Two-letter language code for the results |
-| `page` | `Integer` | `1` | Results page number (10 results per page). Must be an `Integer` >= 1, otherwise `ArgumentError`; the server rejects values above 100 with a 400 (not billed) |
-| `pages` | `Integer` | `1` | Number of consecutive results pages to fetch in one call, starting at `page`, from 1 to 5. Duplicates across pages are removed, `position` counts through the combined list and each result gets a `page` key. Must be an `Integer` >= 1, otherwise `ArgumentError` |
+| `page` | `Integer` | `1` | Results page number (10 results per page). From 1 to 3: Google requires sign-in beyond page 3, so the server rejects higher values with a 400 (not billed). Must be an `Integer` >= 1, otherwise `ArgumentError` |
+| `pages` | `Integer` | `1` | Number of consecutive results pages to fetch in one call, starting at `page`, from 1 to 3; a run that would go past page 3 stops there. Duplicates across pages are removed, `position` counts through the combined list and each result gets a `page` key. Must be an `Integer` >= 1, otherwise `ArgumentError` |
 | `location` | `String` | — | Where the search runs from: a name such as `"Austin,Texas,United States"` or `"Austin, TX"`, or an `id` from `#serp_locations`. Large cities also match local names, e.g. `"Москва"`. Sent as-is; an unknown name returns a 400 (not billed). Cannot be combined with `uule`, `lat` or `lon` |
 | `uule` | `String` | — | Google-encoded location (`w+CAIQICI…` or `a+…`). Cannot be combined with `location`, `lat` or `lon` |
 | `lat` | `Float` | — | Latitude of the search origin in decimal degrees (-90 to 90). Requires `lon`. Must be a finite number, otherwise `ArgumentError`; sent as a plain decimal rounded to 7 places |
@@ -183,8 +185,8 @@ present, which are the `gl` country's capital when no location is given; `locati
 (`query_displayed`, `organic_results_state`, optional `showing_results_for`),
 `organic_results` (`position` — 1-based within the page, or through the combined list with `pages` above 1 —
 `title`, `link`, `domain`, `displayed_link`, optional `snippet` and `date`, and `page` with `pages` above 1),
-optional `related_searches` (`query`), and `pagination` (`current`, optional `next`, and `pages_returned` with
-`pages` above 1). Optional keys are absent when Google does not show them.
+optional `related_searches` (`query`), and `pagination` (`current`, optional `next` (absent on the last page and
+after page 3), `pages_returned` with `pages` above 1, and `pages_capped` (`true`) when the run stopped at page 3). Optional keys are absent when Google does not show them.
 
 ### SERP locations (`#serp_locations`)
 
