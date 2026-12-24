@@ -74,15 +74,14 @@ module WebScrapingAI
     # Query-shaped: none of the page-fetch options apply. Billed per results page returned
     # (see https://webscraping.ai/docs#serp); failed searches are not charged.
     # `q` must be a non-blank String (sent as-is, untrimmed). `page`, when given, must be an
-    # Integer >= 1; the server rejects values above 3 with a 400 (not billed), since Google requires sign-in
-    # beyond page 3.
+    # Integer >= 1; the server checks the upper limit (a 400, not billed; see https://webscraping.ai/docs#serp).
     #
     # Every search runs from one fixed location: `location` (a name such as "Austin, TX" or
     # "Austin,Texas,United States", or an id from #serp_locations), `lat` + `lon`, or `uule`, otherwise
     # the capital of the `gl` country, so repeats and later pages are consistent. `gl` defaults to the
-    # location's country. `pages` (1-3) fetches consecutive pages starting at `page` as one de-duplicated
-    # list: `position` counts through the combined list and each result gets a `page` key. A run that
-    # would go past page 3 stops there and is billed for the pages returned (pagination.pages_capped is true).
+    # location's country. `pages` fetches consecutive pages starting at `page` as one de-duplicated
+    # list: `position` counts through the combined list and each result gets a `page` key. The API may
+    # stop early (pagination.pages_capped is true when it stopped at its page limit).
     #
     # `pages` and `radius` (meters, 1-1000), when given, must be Integers >= 1; `lat` and `lon` must be
     # finite numbers and are sent as plain decimals. Ranges and which location params can be combined are
