@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file. This projec
 - CHANGELOG: the 4.0.0 heading carries its release date.
 - Error messages fall back to the body's `error` field before `HTTP <status>`, so `/ai/*` errors (e.g. 400 `{"error":"Invalid question"}`) keep their text.
 - Docs: `#text` returns the page as Markdown (boilerplate stripped), not "visible text"; `js_script` only runs on `#html` (other endpoints ignore it) and a top-level `return` is a syntax error.
+- CI tests on Ruby 3.3, 3.4 and 4.0 (3.1 and 3.2 are end-of-life). `required_ruby_version` is still `>= 3.1`.
 
 ## 4.3.0 — 2026-10-24
 ### Added
