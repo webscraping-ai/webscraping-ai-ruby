@@ -15,7 +15,7 @@ All notable changes to this project will be documented in this file. This projec
 - CHANGELOG: the 4.0.0 heading carries its release date.
 - Error messages fall back to the body's `error` field before `HTTP <status>`, so `/ai/*` errors (e.g. 400 `{"error":"Invalid question"}`) keep their text.
 - Docs: `#text` returns the page as Markdown (boilerplate stripped), not "visible text"; `js_script` only runs on `#html` (other endpoints ignore it) and a top-level `return` is a syntax error.
-- Docs: `#serp` no longer states numeric `page:`/`pages:` limits (the old 1–100 and 1–5 were wrong); the current limits are in the API docs (https://webscraping.ai/docs#serp). The `pagination` key list mentions `pages_capped` (`true` when the API stopped a `pages:` run at its page limit).
+- Docs: `#serp` no longer states numeric `page:`/`pages:` limits (the old 1–100 and 1–5 are out of date); the current limits are in the API docs (https://webscraping.ai/docs#serp). The `pagination` key list mentions `pages_capped` (`true` when the API stopped a `pages:` run at its page limit).
 
 ## 4.3.0 — 2026-10-24
 ### Added
