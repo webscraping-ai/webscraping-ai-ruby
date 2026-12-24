@@ -81,11 +81,11 @@ module WebScrapingAI
     # the capital of the `gl` country, so repeats and later pages are consistent. `gl` defaults to the
     # location's country. `pages` fetches consecutive pages starting at `page` as one de-duplicated
     # list: `position` counts through the combined list and each result gets a `page` key. The API may
-    # stop early (pagination.pages_capped is true when it stopped at its page limit).
+    # stop early (see the `pagination` key).
     #
     # `pages` and `radius` (meters, 1-1000), when given, must be Integers >= 1; `lat` and `lon` must be
     # finite numbers and are sent as plain decimals. Ranges and which location params can be combined are
-    # checked by the server (a 400, not billed).
+    # checked by the server (a 400, not billed; a `pages` run past the page limit is cut short instead).
     def serp(q:, engine: nil, gl: nil, hl: nil, page: nil, pages: nil, location: nil, uule: nil, lat: nil,
              lon: nil, radius: nil)
       raise ArgumentError, "q is required" if q.nil? || (q.is_a?(String) && q.strip.empty?)
