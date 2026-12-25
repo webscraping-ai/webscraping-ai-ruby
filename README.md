@@ -22,7 +22,7 @@ Or:
 gem install webscraping_ai
 ```
 
-Requires Ruby 3.1+.
+Requires Ruby 3.3+.
 
 ## Quick start
 
