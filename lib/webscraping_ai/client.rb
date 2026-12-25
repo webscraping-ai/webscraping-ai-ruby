@@ -74,17 +74,18 @@ module WebScrapingAI
     # Query-shaped: none of the page-fetch options apply. Billed per results page returned
     # (see https://webscraping.ai/docs#serp); failed searches are not charged.
     # `q` must be a non-blank String (sent as-is, untrimmed). `page`, when given, must be an
-    # Integer >= 1; the server rejects values above 100 with a 400 (not billed).
+    # Integer >= 1; the server checks the upper limit (a 400, not billed; see https://webscraping.ai/docs#serp).
     #
     # Every search runs from one fixed location: `location` (a name such as "Austin, TX" or
     # "Austin,Texas,United States", or an id from #serp_locations), `lat` + `lon`, or `uule`, otherwise
     # the capital of the `gl` country, so repeats and later pages are consistent. `gl` defaults to the
-    # location's country. `pages` (1-5) fetches consecutive pages starting at `page` as one de-duplicated
-    # list: `position` counts through the combined list and each result gets a `page` key.
+    # location's country. `pages` fetches consecutive pages starting at `page` as one de-duplicated
+    # list: `position` counts through the combined list and each result gets a `page` key. The API may
+    # stop early (see the `pagination` key).
     #
     # `pages` and `radius` (meters, 1-1000), when given, must be Integers >= 1; `lat` and `lon` must be
     # finite numbers and are sent as plain decimals. Ranges and which location params can be combined are
-    # checked by the server (a 400, not billed).
+    # checked by the server (a 400, not billed; a `pages` run past the page limit is cut short instead).
     def serp(q:, engine: nil, gl: nil, hl: nil, page: nil, pages: nil, location: nil, uule: nil, lat: nil,
              lon: nil, radius: nil)
       raise ArgumentError, "q is required" if q.nil? || (q.is_a?(String) && q.strip.empty?)
