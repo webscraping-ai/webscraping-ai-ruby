@@ -303,7 +303,7 @@ end
 ## Development
 
 ```bash
-bin/setup        # bundle install
+bundle install
 bundle exec rspec
 bundle exec rubocop
 ```
