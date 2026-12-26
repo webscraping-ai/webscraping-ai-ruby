@@ -14,7 +14,7 @@ Gem::Specification.new do |spec|
                        "official Ruby client."
   spec.homepage      = "https://webscraping.ai"
   spec.license       = "MIT"
-  spec.required_ruby_version = ">= 3.1"
+  spec.required_ruby_version = ">= 3.3"
 
   spec.metadata["homepage_uri"]      = spec.homepage
   spec.metadata["source_code_uri"]   = "https://github.com/webscraping-ai/webscraping-ai-ruby"
