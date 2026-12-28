@@ -114,9 +114,9 @@ All page-fetching endpoints accept these common options (passed as keyword argum
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `headers` | `Hash` | — | HTTP headers to send to the target page (e.g. `{ "Cookie" => "session=..." }`) |
-| `timeout` | `Integer` | `10000` | Page retrieval timeout in ms (1–25000; larger values are capped at 25000) |
+| `timeout` | `Integer` | `10000` | Page retrieval timeout in ms (the API caps larger values, see the [API docs](https://webscraping.ai/docs)) |
 | `js` | `Boolean` | `true` | Execute on-page JavaScript via headless Chromium |
-| `js_timeout` | `Integer` | `2000` | JS rendering timeout in ms (1–20000) |
+| `js_timeout` | `Integer` | `2000` | JS rendering timeout in ms |
 | `wait_for` | `String` | — | CSS selector to wait for before returning (overrides `js_timeout`) |
 | `proxy` | `String` | `"datacenter"` | One of `datacenter`, `residential`, `stealth`, `auto`. `auto` tries datacenter, then residential, then stealth in one request and bills only the tier that worked; it can't be combined with `custom_proxy` |
 | `country` | `String` | `"us"` | Proxy country: `us`, `gb`, `de`, `it`, `fr`, `ca`, `es`, `ru`, `jp`, `kr`, `in`, `hk`, `tr` |
@@ -158,9 +158,9 @@ The current `page`/`pages` limits are in the [API docs](https://webscraping.ai/d
 | `pages` | `Integer` | `1` | Number of consecutive results pages to fetch in one call, starting at `page`; the API may stop early. Duplicates across pages are removed, `position` counts through the combined list and each result gets a `page` key. Must be an `Integer` >= 1, otherwise `ArgumentError` |
 | `location` | `String` | — | Where the search runs from: a name such as `"Austin,Texas,United States"` or `"Austin, TX"`, or an `id` from `#serp_locations`. Large cities also match local names, e.g. `"Москва"`. Sent as-is; an unknown name returns a 400 (not billed). Cannot be combined with `uule`, `lat` or `lon` |
 | `uule` | `String` | — | Google-encoded location (`w+CAIQICI…` or `a+…`). Cannot be combined with `location`, `lat` or `lon` |
-| `lat` | `Float` | — | Latitude of the search origin in decimal degrees (-90 to 90). Requires `lon`. Must be a finite number, otherwise `ArgumentError`; sent as a plain decimal rounded to 7 places |
-| `lon` | `Float` | — | Longitude of the search origin in decimal degrees (-180 to 180). Requires `lat`. Same rules as `lat` |
-| `radius` | `Integer` | — | Radius in meters around `location` or `lat`/`lon`, from 1 to 1000. Must be an `Integer` >= 1, otherwise `ArgumentError` |
+| `lat` | `Float` | — | Latitude of the search origin in decimal degrees. Requires `lon`. Must be a finite number, otherwise `ArgumentError`; sent as a plain decimal rounded to 7 places |
+| `lon` | `Float` | — | Longitude of the search origin in decimal degrees. Requires `lat`. Same rules as `lat` |
+| `radius` | `Integer` | — | Radius in meters around `location` or `lat`/`lon`. Must be an `Integer` >= 1, otherwise `ArgumentError` |
 
 Ranges and which location options can be combined are checked by the server (a 400, not billed).
 
@@ -190,9 +190,9 @@ optional `related_searches` (`query`), and `pagination` (`current`, optional `ne
 ### SERP locations (`#serp_locations`)
 
 `#serp_locations(q = nil, limit: nil)` looks up names for `#serp`'s `location:` option. It is free and the
-endpoint needs no API key (the client still sends yours). It returns an `Array` of up to 10 location `Hash`es,
+endpoint needs no API key (the client still sends yours). It returns an `Array` of location `Hash`es,
 most populous first. `q` is part of an English location name (without it, the most populous locations are
-returned); `limit` must be an `Integer` >= 1 (the server allows up to 10).
+returned); `limit` must be an `Integer` >= 1 (the server checks the upper limit).
 
 ```ruby
 locations = client.serp_locations("austin", limit: 3)

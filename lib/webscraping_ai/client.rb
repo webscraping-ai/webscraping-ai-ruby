@@ -83,7 +83,7 @@ module WebScrapingAI
     # list: `position` counts through the combined list and each result gets a `page` key. The API may
     # stop early (see the `pagination` key).
     #
-    # `pages` and `radius` (meters, 1-1000), when given, must be Integers >= 1; `lat` and `lon` must be
+    # `pages` and `radius` (in meters), when given, must be Integers >= 1; `lat` and `lon` must be
     # finite numbers and are sent as plain decimals. Ranges and which location params can be combined are
     # checked by the server (a 400, not billed; a `pages` run past the page limit is cut short instead).
     def serp(q:, engine: nil, gl: nil, hl: nil, page: nil, pages: nil, location: nil, uule: nil, lat: nil,
@@ -103,7 +103,7 @@ module WebScrapingAI
     # location name), most populous first: id, google_id, google_parent_id (nil for countries), name,
     # canonical_name, country_code, target_type, reach and gps ([longitude, latitude]). Pass
     # `canonical_name` (or `id`) as #serp's `location:`. Without `q`, the most populous locations are
-    # returned. `limit`, when given, must be an Integer >= 1; the server allows up to 10. Free.
+    # returned. `limit`, when given, must be an Integer >= 1; the server checks the upper limit. Free.
     def serp_locations(q = nil, limit: nil)
       check_positive_integer(:limit, limit)
 
